@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedTerm – علم التشريح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Side Drawer -->
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-header">
+    <div class="drawer-logo">
+      <svg width="32" height="32" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M20 10 L20 30 M12 18 L28 18" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="14" r="3" fill="var(--accent-soft)"/></svg>
+      <span>MedTerm</span>
+    </div>
+    <button class="close-btn" onclick="closeSidebar()">✕</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#" onclick="navigate('home'); closeSidebar()"><span class="nav-icon">🏠</span> الرئيسية</a>
+    <a href="#" onclick="navigate('chapters'); closeSidebar()"><span class="nav-icon">📚</span> الفصول</a>
+    <a href="#" onclick="navigate('favorites'); closeSidebar()"><span class="nav-icon">⭐</span> المفضلة</a>
+    <a href="#" onclick="navigate('quiz'); closeSidebar()"><span class="nav-icon">🧠</span> الاختبارات</a>
+    <a href="#" onclick="navigate('overview'); closeSidebar()"><span class="nav-icon">📋</span> لمحة عامة</a>
+    <a href="#" onclick="navigate('body3d'); closeSidebar()"><span class="nav-icon">🫀</span> جسم الإنسان</a>
+  </nav>
+  <div class="drawer-footer">
+    <p>طالب التمريض – علم التشريح</p>
+    <p class="version">v1.0.0 · 14 فصل · 140 صفحة</p>
+  </div>
+</aside>
+
+<!-- Top Header -->
+<header class="top-header" id="topHeader">
+  <button class="hamburger" id="hamburgerBtn" onclick="openSidebar()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="header-logo" onclick="navigate('home')">
+    <svg width="28" height="28" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M20 10 L20 30 M12 18 L28 18" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="20" cy="14" r="3" fill="var(--accent-soft)"/>
+    </svg>
+    <span>MedTerm</span>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="navigate('favorites')" title="المفضلة">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="badge" id="favBadge" style="display:none">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- Main Content Area -->
+<main class="main-content" id="mainContent">
+
+  <!-- ======= HOME PAGE ======= -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="app-logo-big">
+          <svg width="64" height="64" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M20 8 L20 32 M10 18 L30 18" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="13" r="4" fill="var(--accent)" opacity="0.3"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">MedTerm</h1>
+        <p class="hero-sub">دليلك الذكي لعلم التشريح</p>
+        <p class="hero-desc">١٤ فصلاً · ١٤٠ صفحة · شرح متعدد المصادر · نطق صوتي · اختبارات تفاعلية</p>
+        <button class="cta-btn" onclick="navigate('chapters')">
+          <span>ابدأ الدراسة</span>
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num">14</span>
+        <span class="stat-lbl">فصل</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">140</span>
+        <span class="stat-lbl">صفحة</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statFav">0</span>
+        <span class="stat-lbl">مفضلة</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-lbl">مكتمل</span>
+      </div>
+    </div>
+
+    <!-- Quick Chapters -->
+    <div class="section-header">
+      <h2>الفصول الدراسية</h2>
+      <button class="see-all" onclick="navigate('chapters')">عرض الكل</button>
+    </div>
+    <div class="chapters-grid" id="homeChaptersGrid"></div>
+  </section>
+
+  <!-- ======= CHAPTERS PAGE ======= -->
+  <section class="page" id="page-chapters">
+    <div class="page-header">
+      <h2>📚 جميع الفصول</h2>
+      <p>اختر فصلاً لعرض الشرح والترجمة</p>
+    </div>
+    <div class="chapters-grid full" id="allChaptersGrid"></div>
+  </section>
+
+  <!-- ======= CHAPTER DETAIL ======= -->
+  <section class="page" id="page-chapter-detail">
+    <div class="back-bar">
+      <button class="back-btn" onclick="navigate('chapters')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round"/></svg>
+        الفصول
+      </button>
+      <div class="chapter-progress-wrap">
+        <div class="chapter-progress-bar"><div class="chapter-progress-fill" id="chProgressFill"></div></div>
+      </div>
+    </div>
+    <div class="chapter-hero" id="chapterHero">
+      <div class="ch-icon" id="chIcon"></div>
+      <div class="ch-info">
+        <span class="ch-tag" id="chTag"></span>
+        <h2 id="chTitle"></h2>
+        <p id="chDesc"></p>
+      </div>
+      <button class="fav-toggle" id="chFavBtn" onclick="toggleChapterFav()">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Two main choices -->
+    <div class="ch-choices">
+      <button class="ch-choice-btn explain" onclick="showChapterMode('explain')">
+        <div class="cc-icon">🧬</div>
+        <div class="cc-text">
+          <span class="cc-title">شرح الفصل</span>
+          <span class="cc-sub">شرح مبسط من مصادر متعددة</span>
+        </div>
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ch-choice-btn translate" onclick="showChapterMode('translate')">
+        <div class="cc-icon">🌐</div>
+        <div class="cc-text">
+          <span class="cc-title">ترجمة الفصل</span>
+          <span class="cc-sub">ترجمة المصطلحات والمحتوى</span>
+        </div>
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Content tabs (explain mode) -->
+    <div class="ch-tabs-wrap" id="chTabsWrap" style="display:none">
+      <div class="ch-tabs">
+        <button class="ch-tab active" data-source="doctor" onclick="switchSource('doctor')">👨‍⚕️ شرح الدكتور</button>
+        <button class="ch-tab" data-source="chatgpt" onclick="switchSource('chatgpt')">🤖 ChatGPT</button>
+        <button class="ch-tab" data-source="gemini" onclick="switchSource('gemini')">✨ Gemini</button>
+        <button class="ch-tab" data-source="notebook" onclick="switchSource('notebook')">📓 NotebookLM</button>
+      </div>
+      <div class="ch-source-content" id="chSourceContent"></div>
+    </div>
+
+    <!-- Translation mode -->
+    <div class="ch-translate-wrap" id="chTranslateWrap" style="display:none">
+      <div class="translate-controls">
+        <button class="trl-lang active" onclick="setTranslateLang('ar')">العربية 🇸🇦</button>
+        <button class="trl-lang" onclick="setTranslateLang('en')">English 🇬🇧</button>
+      </div>
+      <div class="ch-source-content" id="chTranslateContent"></div>
+    </div>
+  </section>
+
+  <!-- ======= FAVORITES PAGE ======= -->
+  <section class="page" id="page-favorites">
+    <div class="page-header">
+      <h2>⭐ المفضلة</h2>
+      <p>الفصول التي حفظتها للمراجعة</p>
+    </div>
+    <div id="favoritesContainer"></div>
+  </section>
+
+  <!-- ======= QUIZ PAGE ======= -->
+  <section class="page" id="page-quiz">
+    <div class="page-header">
+      <h2>🧠 الاختبارات</h2>
+      <p>اختبر معلوماتك في علم التشريح</p>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- ======= OVERVIEW PAGE ======= -->
+  <section class="page" id="page-overview">
+    <div class="page-header">
+      <h2>📋 لمحة عامة</h2>
+      <p>نظرة شاملة على منهج علم التشريح</p>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </section>
+
+  <!-- ======= BODY 3D PAGE ======= -->
+  <section class="page" id="page-body3d">
+    <div class="page-header">
+      <h2>🫀 جسم الإنسان</h2>
+      <p>استكشف أعضاء جسم الإنسان بصور تفاعلية</p>
+    </div>
+    <div class="body-explorer" id="bodyExplorer"></div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-btn active" data-page="home" onclick="navigate('home')">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke-width="2"/><polyline points="9 22 9 12 15 12 15 22" stroke-width="2"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="nav-btn" data-page="chapters" onclick="navigate('chapters')">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" stroke-width="2"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" stroke-width="2"/></svg>
+    <span>الفصول</span>
+  </button>
+  <button class="nav-btn" data-page="favorites" onclick="navigate('favorites')">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>المفضلة</span>
+  </button>
+  <button class="nav-btn" data-page="quiz" onclick="navigate('quiz')">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>اختبارات</span>
+  </button>
+  <button class="nav-btn" data-page="overview" onclick="navigate('overview')">
+    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="12" x2="21" y2="12" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="18" x2="21" y2="18" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="6" x2="3.01" y2="6" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="12" x2="3.01" y2="12" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="18" x2="3.01" y2="18" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>لمحة</span>
+  </button>
+</nav>
+
+<!-- Audio Player Bar -->
+<div class="audio-bar" id="audioBar" style="display:none">
+  <div class="audio-info">
+    <span class="audio-title" id="audioTitle">جاري التشغيل...</span>
+    <span class="audio-lang" id="audioLang">AR</span>
+  </div>
+  <div class="audio-controls">
+    <button onclick="stopAudio()" title="إيقاف">
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    </button>
+    <div class="audio-progress"><div class="audio-progress-fill" id="audioProgressFill"></div></div>
+    <button onclick="toggleAudioLang()" class="lang-switch" id="langSwitch" title="تغيير اللغة">AR</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- API Key Modal -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal-box">
+    <div class="modal-icon">🔑</div>
+    <h3>مفتاح Anthropic API</h3>
+    <p>لتفعيل شرح الذكاء الاصطناعي، أضف مفتاح API الخاص بك:</p>
+    <input type="password" id="apiKeyInput" placeholder="sk-ant-..." class="api-input" />
+    <div class="modal-actions">
+      <button class="modal-btn primary" onclick="saveApiKey()">حفظ وتفعيل</button>
+      <button class="modal-btn secondary" onclick="closeApiModal()">إغلاق</button>
+    </div>
+    <p class="modal-note">🔒 يُحفظ المفتاح محلياً في جهازك فقط</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
